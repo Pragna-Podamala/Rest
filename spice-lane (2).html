@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spice Lane Kitchen</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#141a1f;--cream:#fbf6ec;--sand:#f2e8d5;--red:#b8322a;--gold:#eab54e;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:16px/1.65 Manrope,system-ui,sans-serif;background:var(--cream);color:var(--night)}
+h1,h2,h3{font-family:var(--serif);line-height:1.05}h2{font-size:clamp(36px,5vw,54px)}a{color:inherit;text-decoration:none}
+button,.btn{display:inline-block;border:1px solid transparent;border-radius:40px;padding:11px 24px;font:700 14px Manrope,system-ui,sans-serif;background:var(--red);color:#fff;cursor:pointer;transition:.2s}
+button:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding:90px 22px}.label{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+header{position:fixed;inset:0 0 auto;z-index:10;color:#fff;transition:background .3s}header.solid{background:var(--night);box-shadow:0 4px 20px #0005}
+.bar{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px}
+.brand{font:700 25px var(--serif)}nav{display:flex;gap:26px;font-size:14px;font-weight:600}nav a:hover{color:var(--gold)}
+.hero{min-height:680px;display:flex;align-items:center;color:#fff;background:var(--night);position:relative;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:center/cover;animation:zoom 18s ease-in-out infinite alternate}@keyframes zoom{to{transform:scale(1.12)}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#141a1fee,#141a1f99 50%,#141a1f33)}
+.hero .wrap{position:relative;z-index:1;width:100%}.hero h1{font-size:clamp(52px,9vw,96px);max-width:11ch}.hero h1 em{color:var(--gold)}
+.hero p{max-width:46ch;margin:22px 0 28px;font-size:18px}.ghost{background:transparent;border-color:#fff8;margin-left:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.pic{position:relative;overflow:hidden;background:linear-gradient(135deg,#d8b97e,#9b4a32);border-radius:18px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.about .pic{height:500px}.points{display:grid;gap:16px;margin:26px 0}.points b{display:block;font:700 22px var(--serif)}
+.sand{background:var(--sand)}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}
+.tabs button{background:transparent;color:var(--night);border-color:#cdbf9f}.tabs button[aria-pressed=true]{background:var(--night);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #0000000f;display:flex;flex-direction:column;transition:.25s}.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px #0002}
+.card .pic{height:230px;border-radius:0}.card:hover img,.shot:hover img{transform:scale(1.08)}
+.info{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1;gap:8px}.info h3{display:flex;justify-content:space-between;gap:10px;font-size:24px}.info h3 span{color:var(--red)}
+.info p{font-size:14px;color:#655f55}.info button{align-self:flex-start;margin-top:auto;padding:7px 20px}
+.dark{background:var(--night);color:#fff}.dark .label{color:var(--gold)}
+.offer{text-align:center;background:#ffffff0a;border:1px solid #ffffff1c;border-radius:18px;padding:34px 24px}
+.offer .pic{width:180px;height:180px;border-radius:50%;margin:0 auto 20px;box-shadow:0 16px 40px #0008}.offer h3{font-size:28px}
+.price{font:700 28px var(--serif);color:var(--gold);margin:10px 0 16px}.price s{color:#fff7;font-size:20px;margin-right:12px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}.shot{height:250px;padding:0;border:0;border-radius:14px}
+dialog{margin:auto;border:0;border-radius:16px;padding:14px;max-width:min(90vw,720px);text-align:center}dialog img{max-width:100%;max-height:70vh;display:block;margin:0 auto 12px}dialog::backdrop{background:#000c}
+form{background:#fff;border-radius:18px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 10px 40px #0000000f}
+label{display:grid;gap:4px;font-size:13px;font-weight:700}input,select{width:100%;padding:11px;border:1px solid #ddd3bd;border-radius:10px;font:inherit}
+.full{grid-column:1/-1}.hours div{display:flex;justify-content:space-between;max-width:340px;border-bottom:1px solid #00000018;padding:10px 0}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);z-index:20;background:#fff;padding:24px;overflow-y:auto;box-shadow:-10px 0 40px #0005;transform:translateX(110%);visibility:hidden;transition:.3s}aside.open{transform:none;visibility:visible}
+.line,.head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee}.line button{padding:2px 11px}
+footer{background:var(--night);color:#fff;text-align:center;padding:40px 22px}footer details{font-size:12px;opacity:.6;margin-top:16px}footer details a{margin:0 5px;text-decoration:underline}
+@media(max-width:800px){nav{display:none}.two{grid-template-columns:1fr;gap:34px}.about .pic{height:320px}.gallery{grid-template-columns:1fr 1fr}.shot{height:170px}.ghost{margin-left:0}form{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#float{position:fixed;right:18px;bottom:18px;z-index:15;box-shadow:0 10px 30px #0006}#float[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:80px;z-index:25;background:#137a4b;color:#fff;font-weight:700;padding:11px 22px;border-radius:30px;transform:translate(-50%,300px);transition:transform .35s}#toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header id="header"><div class="bar">
+  <a class="brand" href="#home">Spice Lane Kitchen</a>
+  <nav><a href="#about">About</a><a href="#menu">Menu</a><a href="#offers">Offers</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+  <button id="open">Cart (<span id="count">0</span>)</button>
+</div></header>
+
+<section class="hero" id="home"><div class="bg" id="heroBg"></div><div class="wrap">
+  <h1>Big flavours, <em>shared at one table.</em></h1>
+  <p>Crisp dosas, dum biryani, smoky tandoori and sweets that are worth the extra spoon.</p>
+  <a class="btn" href="#contact">Reserve a table</a> <a class="btn ghost" href="#menu">View the menu</a>
+</div></section>
+
+<section class="wrap two about" id="about">
+  <div class="pic" data-photo="Thali" data-alt="An Indian thali"></div>
+  <div><p class="label">About us</p><h2>Home-style cooking, served generously</h2>
+    <div class="points">
+      <div><b>Cooked to order</b>Every plate leaves the kitchen hot.</div>
+      <div><b>Made to share</b>Order a few dishes and pass them around.</div>
+      <div><b>Veg and non-veg</b>There is something for everyone at the table.</div>
+    </div><a class="btn" href="#menu">Explore the menu</a></div>
+</section>
+
+<section class="sand" id="menu"><div class="wrap"><p class="label">Our menu</p><h2>From breakfast to dessert</h2><div class="tabs" id="tabs"></div><div class="grid" id="dishes"></div></div></section>
+
+<section class="dark" id="offers"><div class="wrap"><p class="label">Special offers</p><h2>Favourites, for less</h2><div class="grid" id="deals" style="margin-top:30px"></div></div></section>
+
+<section class="wrap" id="gallery"><p class="label">Gallery</p><h2>A look at the table</h2><p>Select a photo to view it larger.</p><div class="gallery" id="shots"></div></section>
+
+<section class="sand" id="contact"><div class="wrap two">
+  <div><p class="label">Visit us</p><h2>Save your seat</h2>
+    <div class="hours" style="margin-top:24px"><div><b>Monday to Friday</b><span>8 am – 11 pm</span></div><div><b>Saturday and Sunday</b><span>8 am – 12 midnight</span></div></div></div>
+  <form id="form">
+    <label>Name<input id="name" required></label><label>Email<input id="email" type="email" required></label>
+    <label>Date<input id="date" type="date" required></label><label>Time<input id="time" type="time" required></label>
+    <label class="full">Guests<select id="guests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    <button class="full">Request a table</button><p class="full" id="booked" role="status"></p>
+  </form>
+</div></section>
+
+<footer><div class="brand">Spice Lane Kitchen</div><p>Good food, warm hearts.</p><details><summary>Photo credits</summary><p id="credits"></p></details></footer>
+
+<button id="float" hidden></button><div id="toast" role="status"></div>
+<aside id="cart" aria-label="Your cart"><div class="head"><h2>Your cart</h2><button id="close">Close</button></div><div id="lines"></div><div class="head"><b>Total</b><b id="total">₹0</b></div><button id="checkout" style="margin-top:16px">Place order</button><p id="msg" role="status"></p></aside>
+<dialog id="box"><img id="big" alt=""><form method="dialog" style="display:block;padding:0;box-shadow:none"><button>Close</button></form></dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+// name, price, category, Wikipedia article for the photo, description
+const menu = [
+  ['Masala dosa',120,'Breakfast','Masala_dosa','Golden dosa with spiced potato.'],
+  ['Idli',70,'Breakfast','Idli','Soft steamed rice cakes.'],
+  ['Medu vada',80,'Breakfast','Medu_vada','Crisp lentil rings.'],
+  ['Paneer tikka',260,'Starters','Paneer_tikka','Charred, marinated paneer.'],
+  ['Chicken 65',290,'Starters','Chicken_65','Hot and crunchy.'],
+  ['Samosa',60,'Starters','Samosa','Crisp pastry, spiced filling.'],
+  ['Chicken biryani',340,'Mains','Biryani','Fragrant rice with warm spices.'],
+  ['Butter chicken',360,'Mains','Butter_chicken','Creamy tomato curry.'],
+  ['Palak paneer',250,'Mains','Palak_paneer','Paneer in spinach gravy.'],
+  ['Gulab jamun',90,'Sweets','Gulab_jamun','Warm and syrup-soaked.'],
+  ['Rasmalai',120,'Sweets','Ras_malai','Soft sweets in saffron milk.'],
+  ['Filter coffee',50,'Sweets','Indian_filter_coffee','Strong and frothy.'],
+  ['Uttapam',130,'Breakfast','Uttapam','Soft, savoury rice pancake.'],
+  ['Poori',110,'Breakfast','Puri_(food)','Puffed, golden bread.'],
+  ['Upma',90,'Breakfast','Upma','Warm, spiced semolina.'],
+  ['Gobi manchurian',210,'Starters','Gobi_manchurian','Cauliflower in a bold sauce.'],
+  ['Chicken tikka',320,'Starters','Chicken_tikka','Smoky, tender chicken.'],
+  ['Dal makhani',230,'Mains','Dal_makhani','Buttery, slow-cooked lentils.'],
+  ['Naan',50,'Mains','Naan','Soft bread for every curry.'],
+  ['Curd rice',140,'Mains','Curd_rice','Cool and comforting.'],
+  ['Chole bhature',180,'Mains','Chole_bhature','Spiced chickpeas with fried bread.'],
+  ['Mysore pak',110,'Sweets','Mysore_pak','Rich South Indian sweet.'],
+  ['Kulfi',90,'Sweets','Kulfi','Dense, creamy frozen dessert.'],
+  ['Mango lassi',100,'Sweets','Lassi','Thick yoghurt drink.']
+];
+// name, old price, offer price, article, description
+const offers = [
+  ['Dosa and coffee',170,139,'Dosa_(food)','A crisp dosa with filter coffee.'],
+  ['Biryani feast',430,369,'Hyderabadi_biryani','Biryani with a sweet to finish.'],
+  ['Curry and naan',330,279,'Dal_makhani','Dal makhani with two naans.']
+];
+const gallery = ['Thali','Naan','Tandoori_chicken','Jalebi','Pav_bhaji','Chaat','Pani_puri','Kebab','Laddu','Kheer','Paratha','Masala_chai'];
+
+const lookups = {};
+const summary = a => lookups[a] ??= fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(a)).then(r => r.ok ? r.json() : null).catch(() => null);
+
+// add a photo to a box; the coloured background stays if it cannot load
+async function photo(box, article, alt) {
+  const d = await summary(article), small = d?.thumbnail?.source;
+  if (!small) return;
+  const img = new Image();
+  img.alt = alt; img.loading = 'lazy';
+  img.onerror = () => { if (img.src !== small) img.src = small; else img.remove(); };
+  img.src = small.replace(/\/\d+px-/, '/500px-');
+  box.append(img);
+}
+function el(tag, cls, html) { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; return e; }
+
+document.querySelectorAll('[data-photo]').forEach(b => photo(b, b.dataset.photo, b.dataset.alt));
+summary('Biryani').then(d => { if (d?.originalimage) $('heroBg').style.backgroundImage = `url("${d.originalimage.source}")`; });
+
+const cards = menu.map(([name, price, type, article, text]) => {
+  const c = el('article', 'card', `<div class="pic"></div><div class="info"><h3>${name}<span>₹${price}</span></h3><p>${text}</p><button>Add to cart</button></div>`);
+  photo(c.querySelector('.pic'), article, name);
+  c.querySelector('button').onclick = () => change(name, price, 1);
+  $('dishes').append(c);
+  return { c, type };
+});
+['All','Breakfast','Starters','Mains','Sweets'].forEach((t, i) => {
+  const b = el('button', '', t);
+  b.setAttribute('aria-pressed', i === 0);
+  b.onclick = () => {
+    [...$('tabs').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    cards.forEach(x => x.c.style.display = t === 'All' || x.type === t ? '' : 'none');
+  };
+  $('tabs').append(b);
+});
+offers.forEach(([name, was, now, article, text]) => {
+  const c = el('article', 'offer', `<div class="pic"></div><h3>${name}</h3><p>${text}</p><div class="price"><s>₹${was}</s>₹${now}</div><button>Add to cart</button>`);
+  photo(c.querySelector('.pic'), article, name);
+  c.querySelector('button').onclick = () => change(name, now, 1);
+  $('deals').append(c);
+});
+gallery.forEach(article => {
+  const name = article.replace('_', ' ');
+  const b = el('button', 'pic shot', '');
+  b.setAttribute('aria-label', 'View ' + name);
+  photo(b, article, name);
+  b.onclick = () => { const img = b.querySelector('img'); if (!img) return; $('big').src = img.src; $('big').alt = name; $('box').showModal(); };
+  $('shots').append(b);
+});
+[...new Set([...menu.map(m => m[3]), ...offers.map(o => o[3]), ...gallery])].forEach(a =>
+  $('credits').insertAdjacentHTML('beforeend', `<a href="https://en.wikipedia.org/wiki/${a}" target="_blank" rel="noopener">${a.replaceAll('_', ' ')}</a> `));
+
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem('spicelane-cart-v3')) || []; } catch {}
+const cart = new Map(saved);
+let hide;
+function toast(text) {
+  $('toast').textContent = text;
+  $('toast').classList.add('show');
+  clearTimeout(hide);
+  hide = setTimeout(() => $('toast').classList.remove('show'), 1600);
+}
+function change(name, price, by) {
+  const qty = (cart.get(name)?.qty || 0) + by;
+  qty > 0 ? cart.set(name, { price, qty }) : cart.delete(name);
+  $('msg').textContent = '';
+  if (by > 0) toast(name + ' added to cart ✓');
+  draw();
+}
+function draw() {
+  let count = 0, total = 0;
+  $('lines').innerHTML = '';
+  cart.forEach(({ price, qty }, name) => {
+    count += qty; total += price * qty;
+    const l = el('div', 'line', `<span>${name}<br><small>₹${price * qty}</small></span><span><button aria-label="Remove one">−</button> ${qty} <button aria-label="Add one">+</button></span>`);
+    const [less, more] = l.querySelectorAll('button');
+    less.onclick = () => change(name, price, -1); more.onclick = () => change(name, price, 1);
+    $('lines').append(l);
+  });
+  try { localStorage.setItem('spicelane-cart-v3', JSON.stringify([...cart])); } catch {}
+  if (!count) $('lines').innerHTML = '<p style="padding:16px 0">Your cart is empty. Add a dish to begin.</p>';
+  $('float').hidden = !count;
+  $('float').textContent = `🛒 ${count} item${count > 1 ? 's' : ''} · ₹${total} · View cart`;
+  $('count').textContent = count; $('total').textContent = '₹' + total; $('checkout').disabled = !count;
+}
+$('float').onclick = $('open').onclick = () => $('cart').classList.add('open');
+$('close').onclick = () => $('cart').classList.remove('open');
+$('checkout').onclick = () => { cart.clear(); draw(); $('msg').textContent = 'Demo order placed. No payment was taken.'; };
+$('form').onsubmit = e => { e.preventDefault(); $('booked').textContent = `Thank you, ${$('name').value}! This is a demo, so no booking was sent.`; e.target.reset(); };
+addEventListener('scroll', () => $('header').classList.toggle('solid', scrollY > 40));
+draw();
+</script>
+</body>
+</html>
